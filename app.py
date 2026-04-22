@@ -111,7 +111,13 @@ def predict():
 
     if file:
         filename = "temp_upload.jpg"
-        filepath = os.path.join(app.config['UPLOAD_FOLDER'], filename)
+        upload_folder = app.config['UPLOAD_FOLDER']
+        
+        # Ensure the upload directory exists (critical for production with Gunicorn)
+        if not os.path.exists(upload_folder):
+            os.makedirs(upload_folder)
+            
+        filepath = os.path.join(upload_folder, filename)
         file.save(filepath)
         
         result = predict_disease(filepath)
