@@ -102,26 +102,34 @@ def index():
 
 @app.route('/predict', methods=['POST'])
 def predict():
-    if 'file' not in request.files:
-        return jsonify({"success": False, "error": "No file uploaded"})
-    
-    file = request.files['file']
-    if file.filename == '':
-        return jsonify({"success": False, "error": "No file selected"})
+    try:
+        if 'file' not in request.files:
+            return jsonify({"success": False, "error": "No file uploaded"})
+        
+        file = request.files['file']
+        if file.filename == '':
+            return jsonify({"success": False, "error": "No file selected"})
 
-    if file:
-        filename = "temp_upload.jpg"
-        upload_folder = app.config['UPLOAD_FOLDER']
-        
-        # Ensure the upload directory exists (critical for production with Gunicorn)
-        if not os.path.exists(upload_folder):
-            os.makedirs(upload_folder)
+        if file:
+            filename = "temp_upload.jpg"
             
-        filepath = os.path.join(upload_folder, filename)
-        file.save(filepath)
-        
-        result = predict_disease(filepath)
-        return jsonify(result)
+            # Use an absolute path to be 100% safe in production
+            base_dir = os.path.abspath(os.path.dirname(__file__))
+            upload_folder = os.path.join(base_dir, 'static', 'uploads')
+            
+            # Ensure the upload directory exists (critical for production with Gunicorn)
+            os.makedirs(upload_folder, exist_ok=True)
+                
+            filepath = os.path.join(upload_folder, filename)
+            file.save(filepath)
+            
+            result = predict_disease(filepath)
+            return jsonify(result)
+            
+    except Exception as e:
+        import traceback
+        error_details = traceback.format_exc()
+        return jsonify({"success": False, "error": f"Server crash: {str(e)} | Details: {error_details}"})
 
 if __name__ == '__main__':
     if not os.path.exists(app.config['UPLOAD_FOLDER']):
