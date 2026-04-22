@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PlantGuard AI | Smart Disease Detection</title>
+    <meta name="description" content="AI-powered plant disease detection system. Upload a photo of a leaf to get instant diagnosis and treatment recommendations.">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <!-- Left Side: Input -->
+        <section class="upload-section">
+            <div class="header">
+                <h1>PlantGuard AI</h1>
+                <p class="subtitle">Heal your plants with the power of artificial intelligence.</p>
+            </div>
+
+            <div class="drop-zone" id="drop-zone">
+                <div class="drop-zone-content" id="drop-zone-prompt">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <p>Drag & Drop leaf image or click to browse</p>
+                    <span style="font-size: 0.8rem; color: #888;">Supports JPG, PNG</span>
+                </div>
+                <img id="preview" alt="Leaf preview">
+                <input type="file" id="file-input" accept="image/*" style="display: none;">
+            </div>
+
+            <button class="btn-upload" id="btn-predict" disabled>
+                <i class="fas fa-microscope"></i> &nbsp;Analyze Image
+            </button>
+        </section>
+
+        <!-- Right Side: Output -->
+        <section class="result-section" id="result-section">
+            <!-- Initial State -->
+            <div class="placeholder-text" id="placeholder">
+                <i class="fas fa-leaf"></i>
+                <p>Waiting for an image to analyze...</p>
+            </div>
+
+            <!-- Loading State -->
+            <div class="loading" id="loading">
+                <div class="spinner"></div>
+                <p>Analyzing leaf patterns...</p>
+                <small>Processing through Deep Neural Network</small>
+            </div>
+
+            <!-- Result State -->
+            <div class="result-card" id="result-card">
+                <div class="result-header">
+                    <h2 id="res-plant-name">Tomato</h2>
+                    <span class="confidence-badge" id="res-confidence">98.5% Match</span>
+                </div>
+
+                <div class="result-item">
+                    <label>Detected Condition</label>
+                    <p id="res-disease">Bacterial Spot</p>
+                </div>
+
+                <div class="result-item">
+                    <label>Recommended Treatment</label>
+                    <div class="treatment-box">
+                        <p id="res-treatment" style="font-size: 1rem; font-weight: 400;"></p>
+                    </div>
+                </div>
+
+                <button class="btn-upload" style="background: #e8f5e9; color: var(--primary-color); border: 1px solid var(--primary-color); margin-top: 40px;" onclick="location.reload()">
+                    <i class="fas fa-redo"></i> &nbsp;New Scan
+                </button>
+            </div>
+        </section>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
